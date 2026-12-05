@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tim Pengembang - SiPusta</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fira+Sans:wght@400;500&display=swap">
+<style>
+:root{--main:#0F766E;--main-dark:#115E59;--second:#F59E0B;--bg:#F8FAFC;--card:#fff;--text:#0F172A;--muted:#64748B;--line:#E2E8F0;--tint:#CCFBF1;--tint-soft:#F0FDFA}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Fira Sans',system-ui,sans-serif;background:linear-gradient(180deg,var(--tint-soft),var(--bg) 60%);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,.brand,.btn,.avatar,.eyebrow{font-family:'DM Sans',system-ui,sans-serif}
+
+/* header */
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar{max-width:1050px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:var(--main);color:#fff;display:grid;place-items:center;font-weight:700;font-family:'DM Sans',sans-serif}
+.brand{font-size:20px;font-weight:700;color:var(--main)}
+.btn{border:1px solid var(--main);color:var(--main);background:#fff;border-radius:8px;padding:8px 16px;font-size:14px;font-weight:500;text-decoration:none;transition:.15s}
+.btn:hover{background:var(--main);color:#fff}
+
+main{flex:1;width:100%;max-width:1050px;margin:0 auto;padding:32px 20px 48px}
+
+/* hero */
+.hero{background:var(--tint);border:1px solid #99f6e4;border-radius:14px;padding:30px 32px;margin-bottom:22px}
+.eyebrow{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--main-dark)}
+.hero h1{margin:0 0 12px;font-size:clamp(26px,4.2vw,38px);line-height:1.15;color:var(--text)}
+.hero p{margin:0;max-width:520px;color:#334155;font-size:15px;line-height:1.6}
+
+/* grid anggota */
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.member{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;gap:16px;align-items:flex-start;box-shadow:0 4px 14px rgba(15,118,110,.06);transition:transform .15s,box-shadow .15s}
+.member:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,118,110,.12)}
+.avatar{flex:none;width:52px;height:52px;border-radius:50%;background:var(--tint);color:var(--main-dark);display:grid;place-items:center;font-weight:700;font-size:16px}
+.member h2{margin:0 0 4px;font-size:18px;line-height:1.25}
+.nim{margin:0 0 10px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;color:var(--main)}
+.meta{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+
+footer{text-align:center;padding:18px 20px;border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:12px}
+
+@media (max-width:720px){
+  .team{grid-template-columns:1fr}
+  .hero{padding:24px 20px}
+  .bar{padding:12px 16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html" aria-label="SiPusta">
+      <span class="logo-mark">S</span><span class="brand">SiPusta</span>
+    </a>
+    <a class="btn" href="index.html">Kembali ke aplikasi</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">Tim Pengembang &middot; SiPusta</p>
+    <h1>Kenali tim di balik SiPusta</h1>
+    <p>Kami mengembangkan SiPusta, sistem perpustakaan sederhana untuk mengelola buku, anggota, peminjaman, dan denda keterlambatan.</p>
+  </section>
+
+  <section class="team" aria-label="Anggota tim">
+    <article class="member">
+      <div class="avatar" aria-hidden="true">JB</div>
+      <div>
+        <h2>Jovan Shandra Bhekti</h2>
+        <p class="nim">NIM 103112400191</p>
+        <p class="meta">S1 Teknik Informatika<br>Telkom University Purwokerto</p>
+      </div>
+    </article>
+
+    <article class="member">
+      <div class="avatar" aria-hidden="true">KC</div>
+      <div>
+        <h2>Kevin Phadlya Putra Caniago</h2>
+        <p class="nim">NIM 103112400167</p>
+        <p class="meta">S1 Teknik Informatika<br>Telkom University Purwokerto</p>
+      </div>
+    </article>
+
+    <article class="member">
+      <div class="avatar" aria-hidden="true">MP</div>
+      <div>
+        <h2>Muhammad Rizki Haryo Putro</h2>
+        <p class="nim">NIM 103112400161</p>
+        <p class="meta">S1 Teknik Informatika<br>Telkom University Purwokerto</p>
+      </div>
+    </article>
+
+    <article class="member">
+      <div class="avatar" aria-hidden="true">MR</div>
+      <div>
+        <h2>Muhammad Nur Ramadhani</h2>
+        <p class="nim">NIM 103112400154</p>
+        <p class="meta">S1 Teknik Informatika<br>Telkom University Purwokerto</p>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer>SiPusta &middot; Kelola perpustakaan dengan mudah.</footer>
+
+</body>
+</html>
