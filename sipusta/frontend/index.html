@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiPusta - Sistem Perpustakaan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fira+Sans:wght@400;500&display=swap">
+<style>
+:root{--main:#0F766E;--main-dark:#115E59;--second:#F59E0B;--bg:#F8FAFC;--card:#fff;--text:#0F172A;--muted:#64748B;--line:#E2E8F0;--danger:#DC2626;--ok:#16A34A}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Fira Sans',system-ui,sans-serif;background:var(--bg);color:var(--text)}
+h1,h2,h3,.brand,button,th{font-family:'DM Sans',system-ui,sans-serif}
+.hidden{display:none!important}
+.btn{background:var(--main);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:500;cursor:pointer;font-size:14px}
+.btn:hover{background:var(--main-dark)}
+.btn.sec{background:var(--second);color:#1f1300}.btn.sec:hover{background:#d98a06}
+.btn.ghost{background:#fff;color:var(--main);border:1px solid var(--main)}
+.btn.danger{background:var(--danger)}.btn.sm{padding:5px 10px;font-size:13px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+input:focus,select:focus{outline:2px solid var(--main);border-color:var(--main)}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.auth{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ccfbf1,#f8fafc 60%)}
+.auth .card{width:380px;box-shadow:0 10px 30px rgba(15,118,110,.12)}
+.brand{font-size:28px;font-weight:700;color:var(--main);text-align:center}
+.sub{text-align:center;color:var(--muted);margin:2px 0 14px}
+.link{color:var(--main);cursor:pointer;text-decoration:underline}
+nav{background:var(--main);color:#fff;display:flex;align-items:center;gap:6px;padding:10px 24px;flex-wrap:wrap}
+nav .brand{color:#fff;text-align:left;font-size:20px;margin-right:18px}
+nav a{color:#d1fae5;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:14px}
+nav a.active,nav a:hover{background:rgba(255,255,255,.18);color:#fff}
+nav .sp{flex:1}
+main{max-width:1050px;margin:24px auto;padding:0 20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
+.stat b{display:block;font-size:30px;font-family:'DM Sans';color:var(--main)}
+.stat.warn b{color:var(--danger)}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:500;font-size:13px}
+.bar{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap}.bar input{max-width:320px}.bar .sp{flex:1}
+.badge{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:500}
+.b-ok{background:#dcfce7;color:#166534}.b-late{background:#fee2e2;color:#991b1b}.b-run{background:#fef3c7;color:#92400e}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toast{position:fixed;bottom:20px;right:20px;background:#0f172a;color:#fff;padding:12px 18px;border-radius:10px;font-size:14px}
+.toast.err{background:var(--danger)}
+dialog{border:0;border-radius:12px;padding:22px;width:400px;max-width:92vw}dialog::backdrop{background:rgba(15,23,42,.45)}
+.acts{display:flex;gap:6px}
+</style>
+</head>
+<body>
+<!-- ========== AUTH ========== -->
+<section id="auth" class="auth">
+  <div class="card">
+    <div class="brand">SiPusta</div><p class="sub">Sistem Perpustakaan Sederhana</p>
+    <form id="loginForm">
+      <h3 style="margin:0 0 4px">Masuk</h3>
+      <label>Username</label><input id="lUser" required>
+      <label>Password</label><input id="lPass" type="password" required>
+      <button class="btn" style="width:100%;margin-top:16px">Login</button>
+      <p class="sub" style="margin-top:14px">Belum punya akun? <span class="link" onclick="showAuth('reg')">Daftar</span></p>
+      <p class="sub" style="margin-top:0"><span class="link" onclick="showSearchOnly()">Cari buku tanpa login (anggota)</span></p>
+    </form>
+    <form id="regForm" class="hidden">
+      <h3 style="margin:0 0 4px">Daftar Petugas</h3>
+      <label>Nama lengkap</label><input id="rName" required>
+      <label>Username</label><input id="rUser" required>
+      <label>Password (min. 6 karakter)</label><input id="rPass" type="password" minlength="6" required>
+      <button class="btn" style="width:100%;margin-top:16px">Daftar</button>
+      <p class="sub" style="margin-top:14px">Sudah punya akun? <span class="link" onclick="showAuth('login')">Masuk</span></p>
+    </form>
+  </div>
+</section>
+
+<!-- ========== APP ========== -->
+<section id="app" class="hidden">
+  <nav>
+    <div class="brand">SiPusta</div>
+    <a data-p="dashboard">Dashboard</a><a data-p="books">Buku</a><a data-p="members">Anggota</a>
+    <a data-p="loans">Peminjaman</a><a data-p="overdue">Keterlambatan</a>
+    <span class="sp"></span><span id="who"></span>
+    <button class="btn sec sm" onclick="logout()">Keluar</button>
+  </nav>
+  <main id="view"></main>
+</section>
+
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+<div id="toast" class="toast hidden"></div>
+
+<script src="config.js"></script>
+<script>
+// Alamat backend. Lokal: http://localhost:5000. Deploy 1 EC2: ubah di config.js.
+// Di belakang Nginx/ALB (reverse proxy /api): set window.SIPUSTA_API = "" agar memakai path relatif.
+const API = (window.SIPUSTA_API !== undefined) ? window.SIPUSTA_API : "http://localhost:5000";
+let token = localStorage.getItem("token") || "";
+let page = "dashboard";
+const $ = s => document.querySelector(s);
+const rp = n => "Rp" + Number(n).toLocaleString("id-ID");
+
+async function api(path, method = "GET", body) {
+  const res = await fetch(API + "/api" + path, {
+    method,
+    headers: {"Content-Type": "application/json", ...(token ? {Authorization: "Bearer " + token} : {})},
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && token) { logout(); }
+  if (!res.ok) throw new Error(data.error || "Terjadi kesalahan");
+  return data;
+}
+function toast(msg, bad) {
+  const t = $("#toast"); t.textContent = msg; t.className = "toast" + (bad ? " err" : "");
+  setTimeout(() => t.classList.add("hidden"), 2800);
+}
+const safe = fn => async (...a) => { try { await fn(...a); } catch (e) { toast(e.message, true); } };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// ---------- auth
+function showAuth(w) { $("#loginForm").classList.toggle("hidden", w !== "login"); $("#regForm").classList.toggle("hidden", w !== "reg"); }
+$("#loginForm").onsubmit = safe(async e => {
+  e.preventDefault();
+  const d = await api("/auth/login", "POST", {username: $("#lUser").value, password: $("#lPass").value});
+  token = d.token; localStorage.setItem("token", token); localStorage.setItem("name", d.name); enter();
+});
+$("#regForm").onsubmit = safe(async e => {
+  e.preventDefault();
+  await api("/auth/register", "POST", {name: $("#rName").value, username: $("#rUser").value, password: $("#rPass").value});
+  toast("Registrasi berhasil, silakan login"); showAuth("login");
+});
+function logout() { api("/auth/logout", "POST").catch(() => {}); token = ""; localStorage.clear(); $("#app").classList.add("hidden"); $("#auth").classList.remove("hidden"); }
+function enter() { $("#auth").classList.add("hidden"); $("#app").classList.remove("hidden"); $("#who").textContent = localStorage.getItem("name") || ""; go("dashboard"); }
+function showSearchOnly() { token = ""; $("#auth").classList.add("hidden"); $("#app").classList.remove("hidden"); $("#who").textContent = "Anggota (tamu)";
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("hidden", a.dataset.p !== "books")); go("books"); }
+
+// ---------- router
+document.querySelectorAll("nav a").forEach(a => a.onclick = () => go(a.dataset.p));
+function go(p) { page = p; document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active", a.dataset.p === p)); render(); }
+const render = safe(async () => { $("#view").innerHTML = await views[page](); });
+
+// ---------- dialogs
+function openForm(title, fields, onSave, values = {}) {
+  $("#dlgForm").innerHTML = `<h3 style="margin-top:0">${title}</h3>` + fields.map(f =>
+    `<label>${f.label}</label>` + (f.options
+      ? `<select name="${f.name}" required>${f.options.map(o => `<option value="${o.v}">${esc(o.t)}</option>`).join("")}</select>`
+      : `<input name="${f.name}" type="${f.type || "text"}" value="${esc(values[f.name] ?? "")}" ${f.req === false ? "" : "required"}>`)).join("") +
+    `<div class="acts" style="margin-top:18px;justify-content:flex-end"><button class="btn ghost" value="cancel" formnovalidate>Batal</button><button class="btn" value="ok">Simpan</button></div>`;
+  const dlg = $("#dlg"); dlg.showModal();
+  $("#dlgForm").onsubmit = safe(async e => {
+    if (e.submitter.value !== "ok") return;
+    const fd = Object.fromEntries(new FormData($("#dlgForm"))); await onSave(fd); dlg.close(); render();
+  });
+}
+
+// ---------- views
+const views = {
+  async dashboard() {
+    const d = await api("/dashboard");
+    return `<h2>Dashboard</h2><div class="stats">
+      <div class="card stat"><b>${d.total_books}</b><span>Judul buku</span></div>
+      <div class="card stat"><b>${d.total_stock}</b><span>Total stok tersedia</span></div>
+      <div class="card stat"><b>${d.total_members}</b><span>Anggota</span></div>
+      <div class="card stat"><b>${d.active_loans}</b><span>Peminjaman aktif</span></div>
+      <div class="card stat warn"><b>${d.overdue_loans}</b><span>Terlambat</span></div></div>
+      <div class="card"><h3 style="margin-top:0">Aksi cepat</h3><div class="acts">
+      <button class="btn" onclick="borrowForm()">Pinjam buku</button>
+      <button class="btn ghost" onclick="go('books')">Kelola buku</button>
+      <button class="btn ghost" onclick="go('overdue')">Lihat keterlambatan</button></div></div>`;
+  },
+  async books(q = "") {
+    const list = await api("/books" + (q ? "?q=" + encodeURIComponent(q) : ""));
+    const staff = !!token;
+    return `<h2>Buku</h2><div class="bar"><input id="q" placeholder="Cari judul atau penulis..." value="${esc(q)}"
+      onkeydown="if(event.key==='Enter')searchBooks()"><button class="btn ghost" onclick="searchBooks()">Cari</button><span class="sp"></span>
+      ${staff ? `<button class="btn" onclick="bookForm()">+ Tambah buku</button>` : ""}</div>
+      <div class="card"><table><tr><th>ID</th><th>Judul</th><th>Penulis</th><th>Stok</th><th>Status</th>${staff ? "<th></th>" : ""}</tr>
+      ${list.map(b => `<tr><td>${b.id}</td><td>${esc(b.title)}</td><td>${esc(b.author)}</td><td>${b.stock}</td>
+      <td><span class="badge ${b.available ? "b-ok" : "b-late"}">${b.available ? "Tersedia" : "Habis"}</span></td>
+      ${staff ? `<td class="acts"><button class="btn ghost sm" onclick="bookForm(${b.id})">Ubah</button><button class="btn danger sm" onclick="del('books',${b.id})">Hapus</button></td>` : ""}</tr>`).join("") || `<tr><td colspan="6">Tidak ada buku.</td></tr>`}</table></div>`;
+  },
+  async members() {
+    const list = await api("/members");
+    return `<h2>Anggota</h2><div class="bar"><span class="sp"></span><button class="btn" onclick="memberForm()">+ Tambah anggota</button></div>
+      <div class="card"><table><tr><th>ID</th><th>Nama</th><th>Telepon</th><th>Alamat</th><th></th></tr>
+      ${list.map(m => `<tr><td>${m.id}</td><td>${esc(m.name)}</td><td>${esc(m.phone)}</td><td>${esc(m.address)}</td>
+      <td class="acts"><button class="btn ghost sm" onclick="memberForm(${m.id})">Ubah</button><button class="btn danger sm" onclick="del('members',${m.id})">Hapus</button></td></tr>`).join("")}</table></div>`;
+  },
+  async loans() {
+    const list = await api("/loans");
+    return `<h2>Peminjaman</h2><div class="bar"><span class="sp"></span><button class="btn" onclick="borrowForm()">+ Pinjam buku</button></div>
+      <div class="card"><table><tr><th>ID</th><th>Buku</th><th>Anggota</th><th>Pinjam</th><th>Jatuh tempo</th><th>Status</th><th>Denda</th><th></th></tr>
+      ${list.map(l => `<tr><td>${l.id}</td><td>${esc(l.book_title)}</td><td>${esc(l.member_name)}</td><td>${l.loan_date}</td><td>${l.due_date}</td>
+      <td><span class="badge ${l.return_date ? "b-ok" : l.overdue ? "b-late" : "b-run"}">${l.return_date ? "Dikembalikan" : l.overdue ? "Terlambat" : "Dipinjam"}</span></td>
+      <td>${l.fine ? rp(l.fine) : "-"}</td><td class="acts">
+      ${l.return_date ? "" : `<button class="btn sm" onclick="giveBack(${l.id})">Kembalikan</button>`}
+      <button class="btn ghost sm" onclick="dueForm(${l.id},'${l.due_date}')">Ubah</button>
+      <button class="btn danger sm" onclick="del('loans',${l.id})">Hapus</button></td></tr>`).join("")}</table></div>`;
+  },
+  async overdue() {
+    const list = await api("/reports/overdue");
+    return `<h2>Laporan Keterlambatan</h2><div class="card"><table><tr><th>ID</th><th>Anggota</th><th>Buku</th><th>Jatuh tempo</th><th>Denda berjalan</th><th></th></tr>
+      ${list.map(l => `<tr><td>${l.id}</td><td>${esc(l.member_name)}</td><td>${esc(l.book_title)}</td><td>${l.due_date}</td><td>${rp(l.fine)}</td>
+      <td><button class="btn sm" onclick="giveBack(${l.id})">Kembalikan</button></td></tr>`).join("") || `<tr><td colspan="6">Tidak ada keterlambatan.</td></tr>`}</table></div>`;
+  }
+};
+
+// ---------- actions
+const searchBooks = safe(async () => { $("#view").innerHTML = await views.books($("#q").value); const q = $("#q"); q.focus(); q.setSelectionRange(q.value.length, q.value.length); });
+const giveBack = safe(async id => { const l = await api(`/loans/${id}/return`, "POST"); toast(l.fine ? "Dikembalikan. Denda " + rp(l.fine) : "Buku dikembalikan"); render(); });
+const del = safe(async (kind, id) => { if (!confirm("Hapus data ini?")) return; await api(`/${kind}/${id}`, "DELETE"); toast("Data dihapus"); render(); });
+const bookForm = safe(async id => {
+  const b = id ? await api("/books/" + id) : {};
+  openForm(id ? "Ubah buku" : "Tambah buku", [{name: "title", label: "Judul"}, {name: "author", label: "Penulis"}, {name: "stock", label: "Stok", type: "number"}],
+    d => api(id ? "/books/" + id : "/books", id ? "PUT" : "POST", d), b);
+});
+const memberForm = safe(async id => {
+  const m = id ? await api("/members/" + id) : {};
+  openForm(id ? "Ubah anggota" : "Tambah anggota", [{name: "name", label: "Nama"}, {name: "phone", label: "Telepon", req: false}, {name: "address", label: "Alamat", req: false}],
+    d => api(id ? "/members/" + id : "/members", id ? "PUT" : "POST", d), m);
+});
+const borrowForm = safe(async () => {
+  const [books, members] = await Promise.all([api("/books"), api("/members")]);
+  openForm("Pinjam buku", [
+    {name: "book_id", label: "Buku", options: books.filter(b => b.stock > 0).map(b => ({v: b.id, t: `${b.title} (stok ${b.stock})`}))},
+    {name: "member_id", label: "Anggota", options: members.map(m => ({v: m.id, t: m.name}))}],
+    async d => { await api("/loans", "POST", d); toast("Peminjaman dicatat, stok berkurang"); go("loans"); });
+});
+const dueForm = (id, due) => openForm("Ubah jatuh tempo", [{name: "due_date", label: "Jatuh tempo", type: "date"}], d => api("/loans/" + id, "PUT", d), {due_date: due});
+
+if (token) enter();
+</script>
+</body>
+</html>
