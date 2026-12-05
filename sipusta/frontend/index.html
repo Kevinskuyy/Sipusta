@@ -27,8 +27,8 @@ label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
 .link{color:var(--main);cursor:pointer;text-decoration:underline}
 nav{background:var(--main);color:#fff;display:flex;align-items:center;gap:6px;padding:10px 24px;flex-wrap:wrap}
 nav .brand{color:#fff;text-align:left;font-size:20px;margin-right:18px}
-nav a{color:#d1fae5;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:14px}
-nav a.active,nav a:hover{background:rgba(255,255,255,.18);color:#fff}
+nav a,nav .navlink{color:#d1fae5;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:14px}
+nav a.active,nav a:hover,nav .navlink:hover{background:rgba(255,255,255,.18);color:#fff}
 nav .sp{flex:1}
 main{max-width:1050px;margin:24px auto;padding:0 20px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
@@ -59,6 +59,7 @@ dialog{border:0;border-radius:12px;padding:22px;width:400px;max-width:92vw}dialo
       <button class="btn" style="width:100%;margin-top:16px">Login</button>
       <p class="sub" style="margin-top:14px">Belum punya akun? <span class="link" onclick="showAuth('reg')">Daftar</span></p>
       <p class="sub" style="margin-top:0"><span class="link" onclick="showSearchOnly()">Cari buku tanpa login (anggota)</span></p>
+      <p class="sub" style="margin-top:0"><a class="link" href="profil.html">Tentang tim pengembang</a></p>
     </form>
     <form id="regForm" class="hidden">
       <h3 style="margin:0 0 4px">Daftar Petugas</h3>
@@ -76,7 +77,7 @@ dialog{border:0;border-radius:12px;padding:22px;width:400px;max-width:92vw}dialo
   <nav>
     <div class="brand">SiPusta</div>
     <a data-p="dashboard">Dashboard</a><a data-p="books">Buku</a><a data-p="members">Anggota</a>
-    <a data-p="loans">Peminjaman</a><a data-p="overdue">Keterlambatan</a>
+    <a data-p="loans">Peminjaman</a><a data-p="overdue">Keterlambatan</a><span class="navlink" onclick="location.href='profil.html'">Profil Tim</span>
     <span class="sp"></span><span id="who"></span>
     <button class="btn sec sm" onclick="logout()">Keluar</button>
   </nav>
